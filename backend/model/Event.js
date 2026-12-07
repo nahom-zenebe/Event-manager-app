@@ -18,5 +18,5 @@ const  EventSchema = new mongoose.Schema({
 
 
 
-const Event = mongoose.model(' Rsvp',  EventSchema);
-module.exports =  Event;
+const Event = mongoose.model('Event', EventSchema);
+module.exports = Event;
