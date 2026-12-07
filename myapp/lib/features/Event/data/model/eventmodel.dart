@@ -11,7 +11,7 @@ class EventModel extends Event {
     required DateTime startDate,
     required DateTime endDate,
   }) : super(
-             id :id,
+          id: id,
           title: title,
           location: location,
           category: category,
@@ -22,15 +22,37 @@ class EventModel extends Event {
         );
 
   factory EventModel.fromJson(Map<String, dynamic> json) {
+    // organizer may be a populated object or a string id
+    String organizerStr = '';
+    final org = json['orgnaizer'];
+    if (org is Map) {
+      organizerStr = org['name'] ?? org['_id']?.toString() ?? '';
+    } else if (org != null) {
+      organizerStr = org.toString();
+    }
+
+    // category may be a populated object or a string id
+    String categoryStr = '';
+    final cat = json['Category'];
+    if (cat is Map) {
+      categoryStr = cat['name'] ?? cat['_id']?.toString() ?? '';
+    } else if (cat != null) {
+      categoryStr = cat.toString();
+    }
+
     return EventModel(
-      id:json["id"] ?? "",
-      title: json["title"] ?? "",
-      location: json["location"] ?? "",
-      category: json["category"] ?? "",
-      image: json["image"] ?? " ",
-      organizer: json["organizer"] ?? " ",
-      startDate: json["startDate"] != null ? DateTime.parse(json["startDate"]) : DateTime.now(),
-      endDate: json["endDate"] != null ? DateTime.parse(json["endDate"]) : DateTime.now(),
+      id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+      title: json['title'] ?? '',
+      location: json['location'] ?? '',
+      category: categoryStr,
+      image: json['image'] ?? '',
+      organizer: organizerStr,
+      startDate: json['Startdate'] != null
+          ? DateTime.parse(json['Startdate'])
+          : DateTime.now(),
+      endDate: json['Enddate'] != null
+          ? DateTime.parse(json['Enddate'])
+          : DateTime.now(),
     );
   }
 }

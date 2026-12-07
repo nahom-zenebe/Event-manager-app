@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../model/usermodel.dart';
 
 class UserDatasource {
-  final String BaseUrl = "http://localhost:5002/api/auth";
+  final String BaseUrl = "http://10.0.2.2:5002/api/auth";
 
   Future<Usermodel> signup(
       String name, String email, String password, String role) async {
@@ -13,11 +13,11 @@ class UserDatasource {
           {'name': name, 'email': email, 'password': password, 'role': role}),
       headers: {'Content-Type': 'application/json'},
     );
-
-    if (response.statusCode == 200) {
-      return Usermodel.fromJson(jsonDecode(response.body));
+    if (response.statusCode == 201) {
+      final data = jsonDecode(response.body);
+      return Usermodel.fromJson(data['user']);
     } else {
-      throw Exception("signup Failed");
+      throw Exception("Signup Failed: ${response.body}");
     }
   }
 
@@ -27,12 +27,11 @@ class UserDatasource {
       body: jsonEncode({'email': email, 'password': password}),
       headers: {'Content-Type': 'application/json'},
     );
-
     if (response.statusCode == 200) {
-      return Usermodel.fromJson(jsonDecode(response.body));
+      final data = jsonDecode(response.body);
+      return Usermodel.fromJson(data['user']);
     } else {
-      throw Exception("Login Failed");
+      throw Exception("Login Failed: ${response.body}");
     }
   }
-
 }

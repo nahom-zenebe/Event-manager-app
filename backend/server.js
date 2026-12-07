@@ -6,7 +6,7 @@ const authRoutes = require('./router/prorouter');
 const cors=require('cors')
 const app = express();
 const eventrouter=require('./router/eventrouter')
-const categoryrouter=require('./router/eventrouter')
+const categoryrouter=require('./router/categoryrouter')
 const rsvprouter=require("./router/rsvprouter")
 require('dotenv').config()
 

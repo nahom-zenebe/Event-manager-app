@@ -63,9 +63,11 @@ exports.login = async (req, res) => {
     res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production' })
       .status(200)
       .json({ message: 'Logged in successfully', user: {
+        id: user._id,
         name: user.name,
         email: user.email,
         role: user.role,
+        token,
       }, });
   } catch (error) {
     res.status(500).json({ message: 'Server error' });
@@ -77,4 +79,33 @@ exports.logout = (req, res) => {
   res.clearCookie('token')
      .status(200)
      .json({ message: 'Logged out successfully' });
+};
+
+exports.saveEvent = async (req, res) => {
+  try {
+    const { eventId } = req.body;
+    await User.findByIdAndUpdate(req.userId, { $addToSet: { savedEvents: eventId } });
+    res.status(200).json({ message: 'Event saved' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+exports.unsaveEvent = async (req, res) => {
+  try {
+    const { eventId } = req.params;
+    await User.findByIdAndUpdate(req.userId, { $pull: { savedEvents: eventId } });
+    res.status(200).json({ message: 'Event removed from saved' });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
+exports.getSavedEvents = async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).populate('savedEvents');
+    res.status(200).json(user.savedEvents);
+  } catch (error) {
+    res.status(500).json({ message: 'Server error' });
+  }
 };
